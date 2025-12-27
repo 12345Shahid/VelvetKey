@@ -1,0 +1,4 @@
+velvetkey
+*.o
+.DS_Store
+.gemini/
