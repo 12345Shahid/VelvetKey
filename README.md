@@ -1,47 +1,62 @@
 # VelvetKey
 
-VelvetKey is a lightweight, memory-resident key-value store implemented in pure C. It uses a custom hash table implementation to provide efficient storage and retrieval of string-based key-value pairs.
+VelvetKey is a lightweight, memory-resident key-value data store implemented entirely in C. It bypasses standard libraries to implement a custom hash table structure from scratch, providing efficient O(1) average lookup times for string-based key-value pairs.
 
-## Features
+## 🎯 Purpose
+To demonstrate a deep understanding of core data structures (Hash Tables, Linked Lists for collision resolution) and dynamic memory management in C (`malloc`, `free`, pointer arithmetic).
 
-- **Store Data**: Map string keys to string values.
-- **Retrieve Data**: Fast lookup using a hash-based distribution.
-- **Delete Data**: Remove specific key-value pairs.
-- **List All**: Display all currently stored items.
-- **Memory Efficient**: Dynamically allocates memory only as needed.
+## 📸 Architecture & Design
 
-## Building
+```mermaid
+flowchart TD
+    CLI[Interactive CLI] --> Parser[Command Parser]
+    
+    subgraph Hash Table System [Custom Hash Table Implementation]
+        Parser --> HashFunc{djb2 Hash Function}
+        HashFunc --> Array[Bucket Array / Tijori]
+        
+        Array --> B1[Bucket 0]
+        Array --> B2[Bucket 1]
+        Array --> B3[Bucket n...]
+        
+        B2 --> Node1(Key:Value Node)
+        Node1 -->|Collision| Node2(Linked Node)
+    end
+```
 
-To build VelvetKey, you need a C compiler like `gcc`. Use the following command:
+## ✨ Features
+*   **Custom Hash Table**: Built entirely from scratch using a fast string hashing algorithm (djb2 variant).
+*   **Collision Handling**: Implements separate chaining via linked lists to safely handle hash collisions.
+*   **Interactive CLI Shell**: Features an interactive prompt looping via `fgets` to accept real-time commands.
+*   **Memory Efficiency**: Dynamically allocates and strictly tracks memory to prevent leaks.
 
+## 💻 Code Style Note
+*The CLI interface and internal variables intentionally use informal/conversational phrasing (e.g., commands like `rakho`, `nikalo`, `pheko`, `shob`, `khatam`) as a stylistic experiment. The C implementation underneath strictly adheres to performance best practices.*
+
+## ⚙️ Setup & Installation
+
+### Prerequisites
+*   A C Compiler (GCC recommended)
+
+### 1. Compile the Project
+The project uses multiple source files (`velvetkey.c` for main CLI logic and `table.c` for data structure logic):
 ```bash
 gcc -o velvetkey velvetkey.c table.c
 ```
 
-## Usage
-
-Run the executable to enter the interactive CLI:
-
+### 2. Usage
+Start the interactive shell:
 ```bash
 ./velvetkey
 ```
 
-### Commands
+**Available Commands:**
+- `rakho <key> <value>` - Store a new key-value pair.
+- `nikalo <key>` - Retrieve the value for a given key.
+- `pheko <key>` - Delete the key-value pair.
+- `shob` - Print all current entries.
+- `help` - Show command assistance.
+- `khatam` - Exit the program and free all memory.
 
-- `rakho <key> <value>`: Store a key-value pair.
-- `nikalo <key>`: Retrieve the value for a given key.
-- `pheko <key>`: Delete a key-value pair.
-- `shob`: List all stored entries.
-- `help`: Show command assistance.
-- `khatam`: Exit the application.
-
-## Development
-
-The project consists of:
-- `table.h`: Header file defining the hash table interface.
-- `table.c`: Implementation of the hash table logic.
-- `velvetkey.c`: Main entry point and command-line interface.
-
-## License
-
-MIT License
+---
+*Created by [Shahid](https://github.com/12345Shahid)*
