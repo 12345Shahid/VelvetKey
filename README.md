@@ -11,7 +11,7 @@ To demonstrate a deep understanding of core data structures (Hash Tables, Linked
 flowchart TD
     CLI[Interactive CLI] --> Parser[Command Parser]
     
-    subgraph Hash Table System [Custom Hash Table Implementation]
+    subgraph HashTableSystem [Custom Hash Table Implementation]
         Parser --> HashFunc{djb2 Hash Function}
         HashFunc --> Array[Bucket Array / Tijori]
         
