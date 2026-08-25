@@ -9,18 +9,18 @@ To demonstrate a deep understanding of core data structures (Hash Tables, Linked
 
 ```mermaid
 flowchart TD
-    CLI[Interactive CLI] --> Parser[Command Parser]
+    CLI["Interactive CLI"] --> Parser["Command Parser"]
     
     subgraph HashTableSystem [Custom Hash Table Implementation]
-        Parser --> HashFunc{djb2 Hash Function}
-        HashFunc --> Array[Bucket Array / Tijori]
+        Parser --> HashFunc{"djb2 Hash Function"}
+        HashFunc --> Array["Bucket Array / Tijori"]
         
-        Array --> B1[Bucket 0]
-        Array --> B2[Bucket 1]
-        Array --> B3[Bucket n...]
+        Array --> B1["Bucket 0"]
+        Array --> B2["Bucket 1"]
+        Array --> B3["Bucket n..."]
         
-        B2 --> Node1(Key:Value Node)
-        Node1 -->|Collision| Node2(Linked Node)
+        B2 --> Node1["Key:Value Node"]
+        Node1 -->|Collision| Node2["Linked Node"]
     end
 ```
 
